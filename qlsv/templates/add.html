@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Sinh Viên Mới</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 500px; margin: 50px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #fff;">
+        <h2 style="text-align: center; color: #007bff;">THÊM SINH VIÊN MỚI</h2>
+        <hr>
+        
+        <form action="/add" method="POST" id="addForm">
+            <div class="form-group">
+                <label for="msv">Mã Sinh Viên (MSV):</label>
+                <input type="text" id="msv" name="msv" placeholder="Ví dụ: B20DCCN001" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hodem">Họ đệm:</label>
+                <input type="text" id="hodem" name="hodem" placeholder="Ví dụ: Nguyễn Văn" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ten">Tên:</label>
+                <input type="text" id="ten" name="ten" placeholder="Ví dụ: Anh" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ngaysinh">Ngày sinh:</label>
+                <input type="date" id="ngaysinh" name="ngaysinh" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gioitinh">Giới tính:</label>
+                <select name="gioitinh" id="gioitinh" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="Nam">Nam</option>
+                    <option value="Nữ">Nữ</option>
+                    <option value="Khác">Khác</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="malop">Mã lớp:</label>
+                <input type="text" id="malop" name="malop" placeholder="Ví dụ: D19HT01" required>
+            </div>
+
+            <button type="submit" class="btn btn-add" style="width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">
+                Lưu Thông Tin
+            </button>
+            
+            <a href="/" style="display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #6c757d;">
+                &larr; Quay lại danh sách
+            </a>
+        </form>
+    </div>
+
+    <script>
+        // Xử lý JavaScript 
+        document.getElementById('addForm').onsubmit = function(e) {
+            let msv = document.getElementById('msv').value;
+            
+            // Kiểm tra ví dụ: MSV không được có khoảng trắng
+            if (msv.includes(" ")) {
+                alert("Mã sinh viên không được chứa khoảng trắng!");
+                e.preventDefault(); // Dừng việc gửi form
+                return false;
+            }
+
+            alert("Đã gửi yêu cầu thêm sinh viên: " + msv);
+            return true;
+        };
+    </script>
+</body>
+</html>
